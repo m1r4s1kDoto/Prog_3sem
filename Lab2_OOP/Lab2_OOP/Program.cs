@@ -1,5 +1,7 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
+using System.Net;
+using System.Reflection;
 using System.Runtime.InteropServices;
 
 namespace Lab2_OOP
@@ -85,7 +87,7 @@ namespace Lab2_OOP
         {
             Stack newStack = new Stack(); //Новый стек
             newStack.Top = new SNode(item, stack.Top); //Прикрепление новой вершины
-            newStack.Count++;
+            newStack.Count = stack.Count + 1;
             return newStack;
         }
 
@@ -96,7 +98,7 @@ namespace Lab2_OOP
                 return stack;
             Stack newStack = new Stack(); //Новый стек
             newStack.Top = stack.Top.Next; //Назначение следующего элемента вершиной
-            newStack.Count--;
+            newStack.Count = stack.Count - 1;
             return newStack;
         }
 
@@ -175,7 +177,9 @@ namespace Lab2_OOP
         //Метод для строкового представления
         public override string ToString()
         {
-            if (Top == null) return "Стек пуст";
+            if (Top == null)
+                return "Стек пуст";
+
             List<int> items = new List<int>();
             for (SNode curr = Top; curr != null; curr = curr.Next)
                 items.Add(curr.Value);
@@ -224,7 +228,7 @@ namespace Lab2_OOP
         public static int Middle(this Stack stack)
         {
             if (stack == null)
-                throw new ArgumentNullException(nameof(stack));
+                throw new ArgumentNullException("Стек равен null");
 
             if (stack.Count == 0)
                 throw new InvalidOperationException("Стек пуст, невозможно определить средний элемент");
@@ -234,6 +238,90 @@ namespace Lab2_OOP
 
         }
     }
+
+    //Интерфейс, определяющий контракт: объекты обязаны выдавать информацию о показе
+    public interface IBroadcastable
+    {
+        string GetBroadcastInfo();
+    }
+
+    //Базовый абстрактный класс
+    public abstract class TVProgram : IBroadcastable
+    {
+        public string Title { get; set; } //название
+        public int Duration { get; set; } //длительность в минутах
+        public Director ProgramDirector{ get; set; } //режиссер
+
+        //Конструктор
+        protected TVProgram (string title, int duration, Director programDirector)
+        {
+            Title = title;
+            Duration = duration;
+            ProgramDirector = programDirector;
+        }
+
+        //Реализация контракта: информация об эфире
+        public virtual string GetBroadcastInfo()
+        {
+            return $"Эфир: \"{Title}\" ({Duration} мин.)";
+        }
+
+        //Переопределение метода строкового представления
+        public override string ToString()
+        {
+            return $"Название: {Title}, длительность, {Duration} мин., режиссер: {ProgramDirector.FullName ?? "-"}";
+        }
+
+    }
+
+    //Класс для режиссера
+    public class Director
+    {
+        public string FullName { get; set; } //полное имя
+        public int ExperienceYears { get; set; } //стаж работы в годах
+
+        //Конструктор
+        public Director(string fullName, int experienceYears)
+        {
+            FullName = fullName ?? "Не указано";
+            ExperienceYears = Math.Max(0, experienceYears);
+        }
+
+
+        //Переопределение метода строкового представления
+        public override string ToString()
+        {
+            return ($"Режиссер: {FullName}, стаж: {ExperienceYears}");
+        }
+
+    }
+
+    //Класс для новостей
+    public class NewsProgram : TVProgram
+    {
+        public string Topic { get; set; } //тема выпуска
+        public bool IsBreaking { get; set; } //срочность
+
+        //Конструктор
+        public NewsProgram(string title, int duration, Director director, string topic, bool isBreaking)
+            : base (title, duration, director)
+        {
+            Topic = topic;
+            bool IsBreaking = isBreaking;
+        }
+
+        public override string GetBroadcastInfo()
+        {
+            string prefix = IsBreaking ? "[СРОЧНО]" : "[НОВОСТИ]";
+            return $"{prefix} {Title} - тема: {Topic} ({Duration} мин.)";
+        }
+
+        public override string ToString()
+        {
+            return $"{base.ToString()}, тема: {Topic}, экстренный: {(IsBreaking ? "да" : "нет")}";
+        }
+    }
+
 
     class Program
     {
@@ -247,13 +335,15 @@ namespace Lab2_OOP
                 Console.Clear();
                 Console.WriteLine("ЛАБОРАТОРНАЯ РАБОТА #2");
                 Console.WriteLine("1. Проверка работы стека");
+                Console.WriteLine("2. Проверка работы методов расширения");
+                Console.Write("Ваш выбор: ");
 
                 string choice = Console.ReadLine();
                 
                 switch (choice)
                 {
                     case "1": Task1(); break;
-
+                    case "2": Task2(); break;
                     case "0": return;
                     default: break;
                 }
@@ -298,6 +388,27 @@ namespace Lab2_OOP
                 Console.WriteLine("Стек пуст");
             else
                 Console.WriteLine("Стек не пуст");
+            Pause();
+        }
+
+        static void Task2()
+        {
+            Console.Clear();
+            Console.WriteLine("ПРОВЕРКА РАБОТЫ МЕТОДОВ РАСШИРЕНИЯ");
+
+            string str = "Мы с Сергеем делали лабораторную работу. Она была непростая. Но мы ее сделали"; //Ожидаемое количество предложений: 3
+
+            Console.WriteLine($"Проверяемая строка:\n{str}");
+            Console.WriteLine($"Количество предложений: {str.SentenceCount()}");
+
+            //Создаем и заполняем стек
+            Stack stack = new Stack();
+            for (int i = 10; i <= 70; i += 10)
+                stack += i;
+
+            Console.WriteLine($"Проверяемый стек: {stack}");
+            Console.WriteLine($"Средний элемент стека: {stack.Middle()}");
+
             Pause();
         }
 
