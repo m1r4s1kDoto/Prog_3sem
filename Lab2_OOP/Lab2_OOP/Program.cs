@@ -3,6 +3,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Net;
 using System.Reflection;
 using System.Runtime.InteropServices;
+using System.Security.Cryptography.X509Certificates;
 
 namespace Lab2_OOP
 {
@@ -310,6 +311,7 @@ namespace Lab2_OOP
             bool IsBreaking = isBreaking;
         }
 
+        //Реализация контракта: информация об эфире
         public override string GetBroadcastInfo()
         {
             string prefix = IsBreaking ? "[СРОЧНО]" : "[НОВОСТИ]";
@@ -322,6 +324,47 @@ namespace Lab2_OOP
         }
     }
 
+    //Класс для фильма
+    public class Movie : TVProgram
+    {
+        public string Genre { get; set; } //жанр
+        public DateTime RealeseDate { get; set; } //дата выхода
+
+        //Конструктор
+        public Movie(string title, int duration, Director director, string genre, DateTime realeseDate)
+            : base(title, duration, director)
+        {
+            Genre = genre;
+            RealeseDate = realeseDate;
+        }
+
+        //Реализация контракта: информация об эфире
+        public override string GetBroadcastInfo()
+        {
+            return $"[КИНО] \"{Title}\" ({RealeseDate}, {Genre}) - {Duration} мин.";
+        }
+
+        //Переопределение метода строкового представления
+        public override string ToString()
+        {
+            return $"{base.ToString}, жанр: {Genre}, дата выхода: {RealeseDate:dd.MM.yyyy}";
+        }
+    }
+
+    //Класс для художественного фильма
+    public class FeatureFilm : Movie
+    {
+        public List<string> LeadActors { get; set; } //в главных ролях
+        public int Budget; //бюджет в долларах
+
+        //Конструктор
+        public FeatureFilm(string title, int duration, Director director, string genre, DateTime realeseDate, List<string> leadActors, int budget)
+            : base (title, duration, director, genre, realeseDate)
+        {
+            LeadActors = leadActors;
+            Budget = budget;
+        }
+    }
 
     class Program
     {
