@@ -1,9 +1,5 @@
 ﻿using System;
-using System.ComponentModel.DataAnnotations;
-using System.Net;
-using System.Reflection;
-using System.Runtime.InteropServices;
-using System.Security.Cryptography.X509Certificates;
+using System.Collections.Generic;
 
 namespace Lab2_OOP
 {
@@ -246,6 +242,28 @@ namespace Lab2_OOP
         string GetBroadcastInfo();
     }
 
+    //Класс для режиссера
+    public class Director
+    {
+        public string FullName { get; set; } //полное имя
+        public int ExperienceYears { get; set; } //стаж работы в годах
+
+        //Конструктор
+        public Director(string fullName, int experienceYears)
+        {
+            FullName = string.IsNullOrWhiteSpace(fullName) ? "Не указано" : fullName;
+            ExperienceYears = Math.Max(0, experienceYears);
+        }
+
+
+        //Переопределение метода строкового представления
+        public override string ToString()
+        {
+            return ($"Режиссер: {FullName}, стаж: {ExperienceYears}");
+        }
+
+    }
+
     //Базовый абстрактный класс
     public abstract class TVProgram : IBroadcastable
     {
@@ -254,11 +272,11 @@ namespace Lab2_OOP
         public Director ProgramDirector{ get; set; } //режиссер
 
         //Конструктор
-        protected TVProgram (string title, int duration, Director programDirector)
+        protected TVProgram(string title, int duration, Director director)
         {
-            Title = title;
-            Duration = duration;
-            ProgramDirector = programDirector;
+            Title = string.IsNullOrWhiteSpace(title) ? "Без названия" : title;
+            Duration = Math.Max(0, duration);
+            ProgramDirector = director ?? new Director("Не указан", 0);
         }
 
         //Реализация контракта: информация об эфире
@@ -275,28 +293,6 @@ namespace Lab2_OOP
 
     }
 
-    //Класс для режиссера
-    public class Director
-    {
-        public string FullName { get; set; } //полное имя
-        public int ExperienceYears { get; set; } //стаж работы в годах
-
-        //Конструктор
-        public Director(string fullName, int experienceYears)
-        {
-            FullName = fullName ?? "Не указано";
-            ExperienceYears = Math.Max(0, experienceYears);
-        }
-
-
-        //Переопределение метода строкового представления
-        public override string ToString()
-        {
-            return ($"Режиссер: {FullName}, стаж: {ExperienceYears}");
-        }
-
-    }
-
     //Класс для новостей
     public class NewsProgram : TVProgram
     {
@@ -307,8 +303,8 @@ namespace Lab2_OOP
         public NewsProgram(string title, int duration, Director director, string topic, bool isBreaking)
             : base (title, duration, director)
         {
-            Topic = topic;
-            bool IsBreaking = isBreaking;
+            Topic = string.IsNullOrWhiteSpace(topic) ? "Общие новости" : topic;
+            IsBreaking = isBreaking;
         }
 
         //Реализация контракта: информация об эфире
@@ -318,9 +314,37 @@ namespace Lab2_OOP
             return $"{prefix} {Title} - тема: {Topic} ({Duration} мин.)";
         }
 
+        //Переопределение метода строкового представления
         public override string ToString()
         {
             return $"{base.ToString()}, тема: {Topic}, экстренный: {(IsBreaking ? "да" : "нет")}";
+        }
+    }
+
+    //Класс для рекламы
+    public class Advertisement : TVProgram
+    {
+        public string Advertiser { get; set; } //рекламодатель
+        public int PricePerMinute { get; set; } //стоимость за минуту
+
+        //Конструктор
+        public Advertisement(string title, int duration, Director director, string advertiser, int pricePerMinute)
+            : base (title, duration, director)
+        {
+            Advertiser = string.IsNullOrWhiteSpace(advertiser) ? "не указан" : advertiser;
+            PricePerMinute = Math.Max(0, pricePerMinute);
+        }
+
+        //Реализация контракта: информация об эфире
+        public override string GetBroadcastInfo()
+        {
+            return $"[РЕКЛАМА] \"{Title}\" от \"{Advertiser}\" ({Duration} мин.)";
+        }
+
+        //Переоопределение метода строкового представления
+        public override string ToString()
+        {
+            return $"{base.ToString()}, рекламодатель: {Advertiser}, цена за минуту: {PricePerMinute}";
         }
     }
 
@@ -328,26 +352,26 @@ namespace Lab2_OOP
     public class Movie : TVProgram
     {
         public string Genre { get; set; } //жанр
-        public DateTime RealeseDate { get; set; } //дата выхода
+        public DateTime ReleaseDate { get; set; } //дата выхода
 
         //Конструктор
-        public Movie(string title, int duration, Director director, string genre, DateTime realeseDate)
+        public Movie(string title, int duration, Director director, string genre, DateTime releaseDate)
             : base(title, duration, director)
         {
             Genre = genre;
-            RealeseDate = realeseDate;
+            ReleaseDate = releaseDate;
         }
 
         //Реализация контракта: информация об эфире
         public override string GetBroadcastInfo()
         {
-            return $"[КИНО] \"{Title}\" ({RealeseDate}, {Genre}) - {Duration} мин.";
+            return $"[КИНО] \"{Title}\" ({ReleaseDate:dd.MM.yyyy}, {Genre}) - {Duration} мин.";
         }
 
         //Переопределение метода строкового представления
         public override string ToString()
         {
-            return $"{base.ToString}, жанр: {Genre}, дата выхода: {RealeseDate:dd.MM.yyyy}";
+            return $"{base.ToString()}, жанр: {Genre}, дата выхода: {ReleaseDate:dd.MM.yyyy}";
         }
     }
 
@@ -355,16 +379,58 @@ namespace Lab2_OOP
     public class FeatureFilm : Movie
     {
         public List<string> LeadActors { get; set; } //в главных ролях
-        public int Budget; //бюджет в долларах
+        public int Budget { get; set; } //бюджет в долларах
 
         //Конструктор
-        public FeatureFilm(string title, int duration, Director director, string genre, DateTime realeseDate, List<string> leadActors, int budget)
-            : base (title, duration, director, genre, realeseDate)
+        public FeatureFilm(string title, int duration, Director director, string genre, DateTime releaseDate, List<string> leadActors, int budget)
+            : base (title, duration, director, genre, releaseDate)
         {
             LeadActors = leadActors;
             Budget = budget;
         }
+
+        //Реализация контракта: информация об эфире
+        public override string GetBroadcastInfo()
+        {
+            string leadActors = LeadActors != null && LeadActors.Count > 0 ? string.Join(", ", LeadActors) : "не указаны";
+            return $"[ХУД. ФИЛЬМ] \"{Title}\" в гл. ролях: {leadActors} ({ReleaseDate:dd.MM.yyyy}) - {Duration} мин.";
+        }
+
+        //Переопределения метода строкового представления
+        public override string ToString()
+        {
+            string leadActors = LeadActors != null && LeadActors.Count > 0 ? string.Join(", ", LeadActors) : "не указаны";
+            return $"{base.ToString()}, в главных ролях: {leadActors}";
+        }
     }
+
+    //Бесплодный класс для мультфильма
+    public sealed class Cartoon : Movie
+    {
+        public string Studio { get; set; } //студия
+        public int AgeRating { get; set; } //возврастной рейтинг
+
+        public Cartoon(string title, int duration, Director director, string genre, DateTime releaseDate, string studio, int ageRating)
+            : base(title, duration, director, genre, releaseDate)
+        {
+            Studio = studio ?? "Не указана";
+            AgeRating = Math.Max(0, ageRating);
+        }
+
+        //Реализация контракта: информация об эфире
+        public override string GetBroadcastInfo()
+        {
+            return $"[МУЛЬТФИЛЬМ {AgeRating}+] \"{Title}\" ({Studio}, {ReleaseDate:dd.MM.yyyy}) - {Duration} мин.";
+        }
+
+        //Переопределения метода строкового представления
+        public override string ToString()
+        {
+            return $"{base.ToString()}, студия: {Studio}, возврастной рейтинг: {AgeRating}+";
+        }
+    }
+
+
 
     class Program
     {
@@ -451,6 +517,10 @@ namespace Lab2_OOP
 
             Console.WriteLine($"Проверяемый стек: {stack}");
             Console.WriteLine($"Средний элемент стека: {stack.Middle()}");
+
+            Director director1 = new Director(null, 0);
+            Cartoon cartoon1 = new Cartoon("Тайна леса", 80, director1, "Приключения", new DateTime(2024, 5, 10), null, 6);
+            Console.WriteLine(cartoon1);
 
             Pause();
         }
