@@ -255,13 +255,28 @@ namespace Lab2_OOP
             ExperienceYears = Math.Max(0, experienceYears);
         }
 
+        //Переопределение унаследованных от object методов
+        //Проверка на равенство
+        public override bool Equals(object obj)
+        {
+            //Проверка типа
+            if (obj is not Director other)
+                return false;
+
+            return FullName == other.FullName && ExperienceYears == other.ExperienceYears;
+        }
+
+        //Получение хэша - теперь объекты с одинаковыми данными будут иметь одинаковые хэши
+        public override int GetHashCode()
+        {
+            return HashCode.Combine(FullName, ExperienceYears);
+        }
 
         //Переопределение метода строкового представления
         public override string ToString()
         {
-            return ($"Режиссер: {FullName}, стаж: {ExperienceYears}");
+            return ($"Режиссер: {FullName}, стаж: {ExperienceYears} лет");
         }
-
     }
 
     //Базовый абстрактный класс
@@ -443,8 +458,9 @@ namespace Lab2_OOP
             {
                 Console.Clear();
                 Console.WriteLine("ЛАБОРАТОРНАЯ РАБОТА #2");
-                Console.WriteLine("1. Проверка работы стека");
-                Console.WriteLine("2. Проверка работы методов расширения");
+                Console.WriteLine("1. Часть 1 - Проверка работы стека");
+                Console.WriteLine("2. Часть 1 - Проверка работы методов расширения");
+                Console.WriteLine("3. Часть 2 - Демонстрация работы иерархии классов");
                 Console.Write("Ваш выбор: ");
 
                 string choice = Console.ReadLine();
@@ -453,6 +469,7 @@ namespace Lab2_OOP
                 {
                     case "1": Task1(); break;
                     case "2": Task2(); break;
+                    case "3": Task3(); break;
                     case "0": return;
                     default: break;
                 }
@@ -464,7 +481,7 @@ namespace Lab2_OOP
         static void Task1()
         {
             Console.Clear();
-            Console.WriteLine("ПРОВЕРКА РАБОТЫ СТЕКА");
+            Console.WriteLine("ЧАСТЬ 1 - ПРОВЕРКА РАБОТЫ СТЕКА");
             Console.WriteLine("Создание стека");
             SNode node = new SNode(10);
             Stack stack1 = new Stack(node);
@@ -503,7 +520,7 @@ namespace Lab2_OOP
         static void Task2()
         {
             Console.Clear();
-            Console.WriteLine("ПРОВЕРКА РАБОТЫ МЕТОДОВ РАСШИРЕНИЯ");
+            Console.WriteLine("ЧАСТЬ 1 - ПРОВЕРКА РАБОТЫ МЕТОДОВ РАСШИРЕНИЯ");
 
             string str = "Мы с Сергеем делали лабораторную работу. Она была непростая. Но мы ее сделали"; //Ожидаемое количество предложений: 3
 
@@ -518,9 +535,50 @@ namespace Lab2_OOP
             Console.WriteLine($"Проверяемый стек: {stack}");
             Console.WriteLine($"Средний элемент стека: {stack.Middle()}");
 
-            Director director1 = new Director(null, 0);
-            Cartoon cartoon1 = new Cartoon("Тайна леса", 80, director1, "Приключения", new DateTime(2024, 5, 10), null, 6);
-            Console.WriteLine(cartoon1);
+            Pause();
+        }
+
+        static void Task3()
+        {
+            Console.Clear();
+            Console.WriteLine("ЧАСТЬ 2 - ДЕМОНСТРАЦИЯ РАБОТЫ ИЕРАРХИИ КЛАССОВ");
+
+            //Создаем объекты класса Director
+            Director dir1 = new Director("Алексей Смирнов", 12);
+            Director dir2 = new Director("Елена Волкова", 7);
+            Director dir2Clone = new Director("Елена Волкова", 7);
+            Director dir3 = new Director("Хаяо Миядзаки", 45);
+            Director unknownDir = new Director(null, -3); //имя неизвестно, стаж 0 лет
+
+            //Вывод объектов класса Director
+            Console.WriteLine($"Информация о режиссерах:");
+            Console.WriteLine($" 1) {dir1}");
+            Console.WriteLine($" 2) {dir2}");
+            Console.WriteLine($" 3) {dir3}");
+            Console.WriteLine($" 4) {unknownDir}");
+            if (dir2.Equals(dir2Clone) && (dir2.GetHashCode() == dir2Clone.GetHashCode()))
+                Console.WriteLine("Проверка переопределения методов Equals и GetHashCode прошла успешно");
+
+            //Создание и заполнение массива объектов
+            TVProgram[] programs = new TVProgram[]
+            {
+                new NewsProgram("Вечерний выпуск", 30, dir1, "Технологии", false),
+                new NewsProgram("Срочные новости", 15, dir2, null, true),
+                new Advertisement("Скидки сезона", 5, unknownDir, "ТехноМир", 3000),
+                new Movie("Ночной поезд", 105, dir1, "Драма", new DateTime(2025, 10, 14)),
+                new FeatureFilm("Город ветров", 125, dir2, "Триллер", new DateTime(2020, 2, 20), new List<string>{"Сергей Семёнов", "Семён Сергеев"}, 15000000),
+                new Cartoon("Ходячий замок", 119, dir3, "Фэнтези, мелодрама, приключения", new DateTime(2004, 9, 5), "Ghibli", 12)
+            };
+
+            //Проверка работы GetBroadCastInfo() и ToString()
+            int i = 1;
+            Console.WriteLine("\nИнформация об эфире и строковое представление:");
+            foreach (TVProgram program in programs)
+            {
+                Console.WriteLine($" {i}) {program.GetBroadcastInfo()}");
+                Console.WriteLine($"   ToString(): {program}");
+                i += 1;
+            }
 
             Pause();
         }
