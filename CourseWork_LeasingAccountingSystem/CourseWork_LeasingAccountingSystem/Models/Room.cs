@@ -1,0 +1,71 @@
+﻿using System;
+using System.Text.Json.Serialization;
+using CourseWork_LeasingAccountingSystem.Enums;
+
+namespace CourseWork_LeasingAccountingSystem.Models
+{
+    //Помещениие
+    public class Room
+    {
+        //Закрытые поля для хранения информации
+        private int _roomNumber; //номер комнаты
+        private double _usefulArea; //полезная помощь
+        private int _floorNumber; //номер этажа
+
+        //Свойства
+        public int RoomNumber
+        {
+            get => _roomNumber;
+            init
+            {
+                if (value <= 0)
+                    throw new ArgumentOutOfRangeException(nameof(RoomNumber), "Номер помещения должен быть положительным.");
+                _roomNumber = value;
+            }
+        }
+
+
+        public double UsefulArea
+        {
+            get => _usefulArea;
+            init
+            {
+                if (value <= 0)
+                    throw new ArgumentOutOfRangeException(nameof(UsefulArea), "Площадь должна быть больше 0.");
+                _usefulArea = value;
+            }
+        }
+
+        public int FloorNumber
+        {
+            get => _floorNumber;
+            init
+            {
+                if (value <= 0)
+                    throw new ArgumentOutOfRangeException(nameof(FloorNumber), "Этаж должен быть положительным.");
+                _floorNumber = value;
+            }
+        }
+
+        public FinishType FinishType { get; init; } //тип отделки
+        public bool HasPhone { get; init; } //наличие телефонной линии
+
+
+        //Конструктор c пометкой для JSON сериализации
+        [JsonConstructor]
+        public Room(int number, double area, int floor, FinishType finish, bool phone)
+        {
+            RoomNumber = number;
+            UsefulArea = area;
+            FloorNumber = floor;
+            FinishType = finish;
+            HasPhone = phone;
+        }
+
+        //Строковое представление
+        public override string ToString()
+        {
+            return $"Помещение №{RoomNumber} (эт. {FloorNumber}, {UsefulArea} м², {FinishType}, тел.: {(HasPhone ? "да" : "нет")})";
+        }
+    }
+}
