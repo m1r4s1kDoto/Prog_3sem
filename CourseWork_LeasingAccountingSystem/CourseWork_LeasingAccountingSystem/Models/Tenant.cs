@@ -12,11 +12,11 @@ namespace CourseWork_LeasingAccountingSystem.Models
     public abstract class Tenant
     {
         //Закрытые поля для хранения информации
-        protected int _id; //идентификатор
-        protected string _phone = string.Empty; //телефон
-
+        protected int _id;
+        protected string _phone = string.Empty;
 
         //Свойства
+        //Идентификатор
         public int Id
         {
             get => _id;
@@ -28,6 +28,7 @@ namespace CourseWork_LeasingAccountingSystem.Models
             }
         }
 
+        //Телефон
         public string Phone
         {
             get => _phone;
@@ -39,6 +40,8 @@ namespace CourseWork_LeasingAccountingSystem.Models
             }
         }
 
+        public string DisplayName => GetDisplayName();
+
         //Конструктор
         protected Tenant(int id, string phone)
         {
@@ -49,10 +52,7 @@ namespace CourseWork_LeasingAccountingSystem.Models
         public abstract string GetDisplayName(); //полиморфный метод для наследников
 
         //Краткая информация
-        public virtual string Summary()
-        {
-            return $"{GetDisplayName()} (ID: {Id}, тел.: {Phone})";
-        }
+        public virtual string Summary => $"{GetDisplayName()} (ID: {Id}, тел.: {Phone})";
 
         //Строковое представление
         public override string ToString()

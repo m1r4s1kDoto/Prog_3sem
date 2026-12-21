@@ -8,11 +8,12 @@ namespace CourseWork_LeasingAccountingSystem.Models
     public class Room
     {
         //Закрытые поля для хранения информации
-        private int _roomNumber; //номер комнаты
-        private double _usefulArea; //полезная помощь
-        private int _floorNumber; //номер этажа
+        private int _roomNumber;
+        private double _usefulArea;
+        private int _floorNumber;
 
         //Свойства
+        //Номер комнаты
         public int RoomNumber
         {
             get => _roomNumber;
@@ -24,7 +25,7 @@ namespace CourseWork_LeasingAccountingSystem.Models
             }
         }
 
-
+        //Полезная площадь
         public double UsefulArea
         {
             get => _usefulArea;
@@ -36,6 +37,7 @@ namespace CourseWork_LeasingAccountingSystem.Models
             }
         }
 
+        //Номер этажа
         public int FloorNumber
         {
             get => _floorNumber;

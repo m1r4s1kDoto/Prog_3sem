@@ -1,12 +1,111 @@
-﻿<Window x:Class="CourseWork_LeasingAccountingSystem.MainWindow"
+﻿<Window x:Class="LeaseAccountingSystem.Wpf.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:CourseWork_LeasingAccountingSystem"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="Учёт аренды помещений" Height="680" Width="1080"
+        Closing="Window_Closing">
+    <DockPanel Margin="10">
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBarItem x:Name="StatusText" Content="Готово" />
+        </StatusBar>
 
-    </Grid>
+        <TabControl>
+            <!-- Вкладка 1: Здания и помещения -->
+            <TabItem Header="Здания и помещения">
+                <Grid Margin="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="3*" />
+                    </Grid.ColumnDefinitions>
+
+                    <GroupBox Header="Здания" Margin="0,0,8,0">
+                        <DockPanel Margin="6">
+                            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,6">
+                                <Button Content="+ Здание" Click="AddBuilding_Click" Padding="8,4" Margin="0,0,6,0" />
+                                <Button Content="Удалить" Click="DeleteBuilding_Click" Padding="8,4" />
+                            </StackPanel>
+                            <ListBox x:Name="BuildingsList"
+                                     SelectionMode="Single"
+                                     SelectionChanged="BuildingsList_SelectionChanged" />
+                        </DockPanel>
+                    </GroupBox>
+
+                    <GroupBox Grid.Column="1" Header="Помещения выбранного здания">
+                        <DockPanel Margin="6">
+                            <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8" VerticalAlignment="Center">
+                                <TextBox x:Name="RoomNumberBox" Width="60" Margin="0,0,4,4" Padding="3" ToolTip="Номер" />
+                                <TextBox x:Name="RoomAreaBox" Width="70" Margin="0,0,4,4" Padding="3" ToolTip="Площадь м²" />
+                                <TextBox x:Name="RoomFloorBox" Width="55" Margin="0,0,4,4" Padding="3" ToolTip="Этаж" />
+                                <ComboBox x:Name="RoomFinishCombo" Width="105" Margin="0,0,6,4" />
+                                <CheckBox x:Name="RoomPhoneCheck" Content="Тел." VerticalAlignment="Center" Margin="0,0,6,4" />
+                                <Button Content="+ Помещение" Click="AddRoom_Click" Padding="8,4" Margin="0,0,0,4" />
+                            </WrapPanel>
+                            <DataGrid x:Name="RoomsGrid"
+                                      AutoGenerateColumns="False"
+                                      IsReadOnly="True"
+                                      CanUserAddRows="False"
+                                      SelectionMode="Single">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="№" Binding="{Binding RoomNumber}" Width="60" />
+                                    <DataGridTextColumn Header="Этаж" Binding="{Binding FloorNumber}" Width="60" />
+                                    <DataGridTextColumn Header="Площадь, м²" Binding="{Binding UsefulArea}" Width="100" />
+                                    <DataGridTextColumn Header="Отделка" Binding="{Binding FinishType}" Width="100" />
+                                    <DataGridCheckBoxColumn Header="Телефон" Binding="{Binding HasPhone}" Width="80" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                    </GroupBox>
+                </Grid>
+            </TabItem>
+
+            <!-- Вкладка 2: Арендаторы -->
+            <TabItem Header="Арендаторы">
+                <DockPanel Margin="8">
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                        <Button Content="+ Физ. лицо" Click="AddIndividual_Click" Padding="8,4" Margin="0,0,6,0" />
+                        <Button Content="+ Юр. лицо" Click="AddLegal_Click" Padding="8,4" Margin="0,0,6,0" />
+                        <Button Content="Удалить" Click="DeleteTenant_Click" Padding="8,4" />
+                    </StackPanel>
+                    <DataGrid x:Name="TenantsGrid"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"
+                              SelectionMode="Single">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="60" />
+                            <DataGridTextColumn Header="Наименование / ФИО" Binding="{Binding Summary}" Width="*" />
+                            <DataGridTextColumn Header="Телефон" Binding="{Binding Phone}" Width="160" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+
+            <!-- Вкладка 3: Договоры аренды -->
+            <TabItem Header="Договоры аренды">
+                <DockPanel Margin="8">
+                    <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8" VerticalAlignment="Center">
+                        <TextBox x:Name="ContractNumberBox" Width="110" Margin="0,0,6,4" Padding="3" ToolTip="Номер договора" />
+                        <ComboBox x:Name="ContractTenantCombo" DisplayMemberPath="Summary" Width="260" Margin="0,0,6,4" />
+                        <ComboBox x:Name="ContractRoomCombo" Width="230" Margin="0,0,6,4" />
+                        <TextBox x:Name="ContractAmountBox" Width="90" Margin="0,0,6,4" Padding="3" ToolTip="Сумма аренды" />
+                        <Button Content="+ Договор" Click="AddContract_Click" Padding="8,4" Margin="0,0,6,4" />
+                        <Button Content="Сохранить сейчас" Click="SaveNow_Click" Padding="8,4" Margin="0,0,0,4" />
+                    </WrapPanel>
+                    <DataGrid x:Name="ContractsGrid"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"
+                              SelectionMode="Single">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="№ договора" Binding="{Binding ContractNumber}" Width="120" />
+                            <DataGridTextColumn Header="Арендатор" Binding="{Binding TenantName}" Width="*" />
+                            <DataGridTextColumn Header="Начало" Binding="{Binding StartDate, StringFormat=dd.MM.yyyy}" Width="100" />
+                            <DataGridTextColumn Header="Окончание" Binding="{Binding EndDate, StringFormat=dd.MM.yyyy}" Width="100" />
+                            <DataGridTextColumn Header="Оплата" Binding="{Binding PaymentPeriod}" Width="100" />
+                            <DataGridTextColumn Header="Сумма" Binding="{Binding TotalAmount, StringFormat={}{0:N2} ₽}" Width="120" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
 </Window>

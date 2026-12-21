@@ -9,18 +9,19 @@ namespace CourseWork_LeasingAccountingSystem.Models
     public class Building
     {
         //Закрытые поля для хранения информации
-        string _district; //район
-        string _address; //адрес
-        int _floorsCount; //кол-во этажей
-        int _totalRoomsForRent; //кол-во помещений для аренды
-        private string _commandantPhone = string.Empty; //телефон коменданта
-        private readonly List<Room> _rooms = new(); //
+        string _district = string.Empty;
+        string _address = string.Empty;
+        int _floorsCount;
+        int _totalRoomsForRent;
+        private string _commandantPhone = string.Empty;
+        private readonly List<Room> _rooms = new();
 
         //Свойства
+        //Район
         public string District
         {
             get => _district;
-            set
+            init
             {
                 if (string.IsNullOrWhiteSpace(value))
                     throw new ArgumentException("Район не может быть пустым.", nameof(District));
@@ -28,10 +29,11 @@ namespace CourseWork_LeasingAccountingSystem.Models
             }
         }
 
+        //Адрес
         public string Address
         {
             get => _address;
-            set
+            init
             {
                 if (string.IsNullOrWhiteSpace(value))
                     throw new ArgumentException("Адрес не может быть пустым.", nameof(Address));
@@ -39,6 +41,7 @@ namespace CourseWork_LeasingAccountingSystem.Models
             }
         }
 
+        //Кол-во этажей
         public int FloorsCount
         {
             get => _floorsCount;
@@ -50,6 +53,7 @@ namespace CourseWork_LeasingAccountingSystem.Models
             }
         }
 
+        //Кол-во помещений для аренды
         public int TotalRoomsForRent
         {
             get => _totalRoomsForRent;
@@ -61,6 +65,7 @@ namespace CourseWork_LeasingAccountingSystem.Models
             }
         }
 
+        //Телефон коменданта
         public string CommandantPhone
         {
             get => _commandantPhone;
@@ -80,14 +85,15 @@ namespace CourseWork_LeasingAccountingSystem.Models
         [JsonIgnore]
         public IReadOnlyList<Room> Rooms => _rooms;
 
-        //Конструктор
-        public Building(string district, string address, int floors, int rooms, string phone)
+        //Конструктор с пометкой для JSON сериализации
+        [JsonConstructor]
+        public Building(string district, string address, int floorsCount, int totalRoomsForRent, string commandantPhone)
         {
             District = district;
             Address = address;
-            FloorsCount = floors;
-            TotalRoomsForRent = rooms;
-            CommandantPhone = phone;
+            FloorsCount = floorsCount;
+            TotalRoomsForRent = totalRoomsForRent;
+            CommandantPhone = commandantPhone;
         }
 
         //Добавление помещения

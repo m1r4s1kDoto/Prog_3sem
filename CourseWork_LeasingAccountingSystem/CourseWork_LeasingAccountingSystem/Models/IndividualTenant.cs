@@ -7,10 +7,11 @@ namespace CourseWork_LeasingAccountingSystem.Models
     public class IndividualTenant : Tenant
     {
         //Закрытые поля для хранения информации
-        private string _fullName = string.Empty; //ФИО
-        private PassportData _passport = null!; //паспортные данные
+        private string _fullName = string.Empty;
+        private PassportData _passport = null!;
 
         //Свойства
+        //ФИО
         public string FullName
         {
             get => _fullName;
@@ -22,6 +23,7 @@ namespace CourseWork_LeasingAccountingSystem.Models
             }
         }
 
+        //Паспортные данные
         public PassportData Passport
         {
             get => _passport;
@@ -44,10 +46,8 @@ namespace CourseWork_LeasingAccountingSystem.Models
         }
 
         //Краткая информация
-        public override string Summary()
-        {
-            return $"Физ. лицо: {FullName} | ID: {Id} | Тел.: {Phone} | {Passport}";
-        }
+        public override string Summary =>
+            $"Физ. лицо: {FullName} | ID: {Id} | Тел.: {Phone} | {Passport}";
 
         //Строковое представление
         public override string ToString()

@@ -9,14 +9,15 @@ namespace CourseWork_LeasingAccountingSystem.Models
     public class LegalEntityTenant : Tenant
     {
         //Закрытые поля для хранения информации
-        private string _companyName = string.Empty; //название компании
-        private string _directorFullName = string.Empty; //ФИО директора
-        private string _legalAddress = string.Empty; //юр. адрес
-        private string _bankName = string.Empty; //наименование банка
-        private string _checkingAccount = string.Empty; //расчетный счет организации
-        private string _inn = string.Empty; //ИНН организации (10 или 12 символов
+        private string _companyName = string.Empty;
+        private string _directorFullName = string.Empty;
+        private string _legalAddress = string.Empty;
+        private string _bankName = string.Empty;
+        private string _checkingAccount = string.Empty;
+        private string _inn = string.Empty;
 
         //Свойства
+        //Название компании
         public string CompanyName
         {
             get => _companyName;
@@ -28,6 +29,7 @@ namespace CourseWork_LeasingAccountingSystem.Models
             }
         }
 
+        //ФИО директора
         public string DirectorFullName
         {
             get => _directorFullName;
@@ -38,6 +40,8 @@ namespace CourseWork_LeasingAccountingSystem.Models
                 _directorFullName = value.Trim();
             }
         }
+
+        //Юр. адрес
         public string LegalAddress
         {
             get => _legalAddress;
@@ -49,6 +53,7 @@ namespace CourseWork_LeasingAccountingSystem.Models
             }
         }
 
+        //Наименование банка
         public string BankName
         {
             get => _bankName;
@@ -60,6 +65,7 @@ namespace CourseWork_LeasingAccountingSystem.Models
             }
         }
 
+        //Расчетный счет организации
         public string CheckingAccount
         {
             get => _checkingAccount;
@@ -71,6 +77,7 @@ namespace CourseWork_LeasingAccountingSystem.Models
             }
         }
 
+        //ИНН организации (10 или 12 символов)
         public string Inn
         {
             get => _inn;
@@ -111,10 +118,8 @@ namespace CourseWork_LeasingAccountingSystem.Models
         }
 
         //Краткая информация
-        public override string Summary()
-        {
-            return $"Юр. лицо: {CompanyName} (ИНН {Inn}) | Директор: {DirectorFullName} | Тел.: {Phone}";
-        }
+        public override string Summary =>
+                    $"Юр. лицо: {CompanyName} (ИНН {Inn}) | Директор: {DirectorFullName} | Тел.: {Phone}";
 
         //Строковое представление
         public override string ToString()

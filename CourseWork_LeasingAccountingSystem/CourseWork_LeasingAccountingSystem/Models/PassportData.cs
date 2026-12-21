@@ -8,17 +8,19 @@ namespace CourseWork_LeasingAccountingSystem.Models
     public class PassportData
     {
         //Закрытые поля для хранения информации
-        private string _seriesAndNumber; //серия и номер
-        private DateTime _issueDate; //дата выдочи
-        private string _issuedBy = string.Empty; //кем выдан
+        private string _seriesAndNumber;
+        private DateTime _issueDate;
+        private string _issuedBy = string.Empty;
 
         //Свойства
+        //Серия и номер
         public string SeriesAndNumber
         {
             get => _seriesAndNumber;
             init => _seriesAndNumber = ValidateSeriesAndNumber(value);
         }
 
+        //Дата выдачи
         public DateTime IssueDate
         {
             get => _issueDate;
@@ -30,6 +32,7 @@ namespace CourseWork_LeasingAccountingSystem.Models
             }
         }
 
+        //Кем выдан
         public string IssuedBy
         {
             get => _issuedBy;
@@ -68,6 +71,12 @@ namespace CourseWork_LeasingAccountingSystem.Models
                 throw new ArgumentException("Серия или номер паспорта не могут состоять только из нулей.", nameof(value));
 
             return $"{series} {number}";
+        }
+
+        //Строковое представление
+        public override string ToString()
+        {
+            return $"паспорт: {SeriesAndNumber}, выдан {IssueDate:dd.MM.yyyy} ({IssuedBy})";
         }
     }
 }
