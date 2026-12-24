@@ -303,7 +303,7 @@ namespace Lab2_OOP
         //Переопределение метода строкового представления
         public override string ToString()
         {
-            return $"Название: {Title}, длительность, {Duration} мин., режиссер: {ProgramDirector.FullName ?? "-"}";
+            return $"Название: {Title}, длительность: {Duration} мин., режиссер: {ProgramDirector.FullName ?? "-"}";
         }
 
     }

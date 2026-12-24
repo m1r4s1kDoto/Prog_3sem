@@ -18,6 +18,8 @@ namespace CourseWork_LeasingAccountingSystem.Services
             _options = new JsonSerializerOptions
             {
                 WriteIndented = true,
+                PropertyNameCaseInsensitive = true,
+                PreferredObjectCreationHandling = JsonObjectCreationHandling.Populate,
                 Converters = { new JsonStringEnumConverter() }
             };
         }

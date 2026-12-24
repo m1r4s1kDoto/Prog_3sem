@@ -55,13 +55,13 @@ namespace CourseWork_LeasingAccountingSystem.Models
 
         //Конструктор c пометкой для JSON сериализации
         [JsonConstructor]
-        public Room(int number, double area, int floor, FinishType finish, bool phone)
+        public Room(int roomNumber, double usefulArea, int floorNumber, FinishType finishType, bool hasPhone)
         {
-            RoomNumber = number;
-            UsefulArea = area;
-            FloorNumber = floor;
-            FinishType = finish;
-            HasPhone = phone;
+            RoomNumber = roomNumber;
+            UsefulArea = usefulArea;
+            FloorNumber = floorNumber;
+            FinishType = finishType;
+            HasPhone = hasPhone;
         }
 
         //Строковое представление

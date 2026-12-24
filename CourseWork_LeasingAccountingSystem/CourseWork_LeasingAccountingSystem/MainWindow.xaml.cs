@@ -33,8 +33,15 @@ namespace LeaseAccountingSystem.Wpf
 
         private void SaveData()
         {
-            _storage.Save(_data);
-            StatusText.Content = $"Сохранено в {_storage.FilePath} ({DateTime.Now:HH:mm:ss})";
+            try
+            {
+                _storage.Save(_data);
+                StatusText.Content = $"Сохранено в {_storage.FilePath} ({DateTime.Now:HH:mm:ss})";
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка сохранения: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         private void RefreshAll()
